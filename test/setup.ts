@@ -64,6 +64,7 @@ Object.assign(global, {
   HTMLAnchorElement: window.HTMLAnchorElement,
   DocumentFragment: window.DocumentFragment,
   Event: window.Event,
+  EventTarget: window.EventTarget,
   CustomEvent: window.CustomEvent,
   PopStateEvent: window.PopStateEvent,
 });
