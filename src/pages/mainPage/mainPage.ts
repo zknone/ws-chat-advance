@@ -42,14 +42,6 @@ class MainPage extends TemplatePage<MainPageProps> {
     } else {
       throw new Error('Пустое или невалидное поле сообщения');
     }
-
-    this.setProps({
-      ...this.props,
-      messageQuill: {
-        ...this.props.messageQuill,
-        inputItem: { ...this.props.messageQuill.inputItem, value: null },
-      },
-    });
   };
 
   constructor(props: MainPageProps) {
