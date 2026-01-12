@@ -48,7 +48,6 @@ class MainPage extends TemplatePage<MainPageProps> {
       messageQuill: {
         ...this.props.messageQuill,
         inputItem: { ...this.props.messageQuill.inputItem, value: null },
-        sendButton: { ...this.props.messageQuill.sendButton, isActive: false },
       },
     });
   };
