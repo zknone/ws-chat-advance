@@ -39,9 +39,6 @@ class ProfileInfo extends TemplateBlock<ProfileInfoProps> {
       tagClassName
     );
 
-    this.handleOpenModal = this.handleOpenModal.bind(this);
-    this.handleOutsideModalClick = this.handleOutsideModalClick.bind(this);
-
     this.subscribe = store.subscribe((state: IStore) => {
       const user = state?.user;
       if (!user) return;
@@ -84,7 +81,7 @@ class ProfileInfo extends TemplateBlock<ProfileInfoProps> {
     this.mountCtl.abort();
   }
 
-  private handleOpenModal(e: MouseEvent): void {
+  private handleOpenModal = (e: MouseEvent): void => {
     e.stopPropagation();
 
     this.openModal();
@@ -96,15 +93,15 @@ class ProfileInfo extends TemplateBlock<ProfileInfoProps> {
     } else {
       document.removeEventListener('click', this.handleOutsideModalClick);
     }
-  }
+  };
 
-  private handleOutsideModalClick(e: MouseEvent) {
+  private handleOutsideModalClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement;
 
     if (!target.closest('.modal') && !target.closest('.profile-info__avatar')) {
       this.closeModal();
     }
-  }
+  };
 
   openModal() {
     this.isOpened = true;

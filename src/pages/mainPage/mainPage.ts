@@ -26,7 +26,7 @@ const pageClassName = 'main-page';
 class MainPage extends TemplatePage<MainPageProps> {
   unsubscribe: StoreListener;
 
-  private submitHandler(e: Event) {
+  private submitHandler = (e: Event) => {
     e.preventDefault();
 
     const { message } = getDataFromInputs('message-quill__form');
@@ -50,7 +50,7 @@ class MainPage extends TemplatePage<MainPageProps> {
     } else {
       throw new Error('Пустое или невалидное поле сообщения');
     }
-  }
+  };
 
   constructor(props: MainPageProps) {
     super({
@@ -67,8 +67,6 @@ class MainPage extends TemplatePage<MainPageProps> {
       messageQuill: mainPageDefaultProps.messageQuill,
       query: props.query,
     });
-
-    this.submitHandler = this.submitHandler.bind(this);
 
     this.unsubscribe = store.subscribe((state: IStore) => {
       const { user } = state;
