@@ -26,6 +26,32 @@ const pageClassName = 'main-page';
 class MainPage extends TemplatePage<MainPageProps> {
   unsubscribe: StoreListener;
 
+  private submitHandler(e: Event) {
+    e.preventDefault();
+
+    const { message } = getDataFromInputs('message-quill__form');
+
+    const isValidated = validateInput(message, 'message');
+
+    const { id: chatId } = this.props.query;
+
+    if (isValidated && chatId) {
+      this.setProps({
+        ...this.props,
+        messageQuill: {
+          ...this.props.messageQuill,
+          value: null,
+        },
+      });
+
+      socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
+    } else if (this.props.chosenChat) {
+      throw new Error('Ошибка определения чата');
+    } else {
+      throw new Error('Пустое или невалидное поле сообщения');
+    }
+  }
+
   constructor(props: MainPageProps) {
     super({
       page: PAGE.MAIN,
@@ -138,31 +164,7 @@ class MainPage extends TemplatePage<MainPageProps> {
       settings: { withInternalID: true },
       events: {
         submit: {
-          handler: (e: Event) => {
-            e.preventDefault();
-
-            const { message } = getDataFromInputs('message-quill__form');
-
-            const isValidated = validateInput(message, 'message');
-
-            const { id: chatId } = this.props.query;
-
-            if (isValidated && chatId) {
-              this.setProps({
-                ...this.props,
-                messageQuill: {
-                  ...this.props.messageQuill,
-                  value: null,
-                },
-              });
-
-              socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
-            } else if (this.props.chosenChat) {
-              throw new Error('Ошибка определения чата');
-            } else {
-              throw new Error('Пустое или невалидное поле сообщения');
-            }
-          },
+          handler: this.submitHandler,
         },
       },
     };
