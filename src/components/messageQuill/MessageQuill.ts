@@ -99,11 +99,20 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
       ...this.props.attachButton,
       onClick: () => this.handleAttachmentButtonClick(),
     });
-    this.children.sendButton = new CustomButton({
-      ...this.props.sendButton,
-      type: 'submit',
-      isActive: this.isValidated,
-    });
+
+    if (!this.children.sendButton) {
+      this.children.sendButton = new CustomButton({
+        ...this.props.sendButton,
+        type: 'submit',
+        isActive: this.isValidated,
+      });
+    } else {
+      (this.children.sendButton as CustomButton).setProps({
+        ...this.props.sendButton,
+        isActive: this.isValidated,
+      });
+    }
+
     return this.compile('messageQuill', this.props);
   }
 }
