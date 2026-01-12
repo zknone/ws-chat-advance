@@ -1,5 +1,5 @@
-import TemplateBlock from '../../core/templateBlock/TemplateBlock';
-import type { InputItemProps } from '../../types/chat';
+import TemplateBlock from '../../../core/templateBlock/TemplateBlock';
+import type { InputItemProps } from '../../../types/chat';
 
 class InputItem extends TemplateBlock<InputItemProps> {
   constructor(props: InputItemProps) {

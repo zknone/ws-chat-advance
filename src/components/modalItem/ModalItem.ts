@@ -2,7 +2,7 @@
 import TemplateBlock from '../../core/templateBlock/TemplateBlock';
 import type { ModalItemProps } from '../../types/chat';
 import trim from '../../utils/trim';
-import InputItem from '../inputItem/InputItem';
+import InputItem from '../../shared/customButton/inputItem/InputItem';
 
 const APPROVAL = 'подтверждаю';
 

@@ -1,7 +1,7 @@
 import ChatList from '../../components/chatList/ChatList';
 import ChatMenu from '../../components/chatMenu/ChatMenu';
 import CustomForm from '../../components/customForm/CustomForm';
-import CustomLink from '../../components/customLink/CustomLink';
+import CustomLink from '../../shared/customLink/CustomLink';
 import MessageList from '../../components/messageList/MessageList';
 import MessageQuill from '../../components/messageQuill/MessageQuill';
 import Search from '../../components/search/Search';
@@ -176,14 +176,13 @@ class MainPage extends TemplatePage<MainPageProps> {
       (this.children.messageQuill as MessageQuill).setProps({
         ...messageQuillProps,
       });
-      const input = document.querySelector('.message-quill__form input') as HTMLInputElement | null;
-      if (!input) return;
-      input.value = '';
       requestAnimationFrame(() => {
         const inputForFocus = document.querySelector(
           '.message-quill__form input'
         ) as HTMLInputElement | null;
-        inputForFocus?.focus();
+        if (!inputForFocus) return;
+        inputForFocus.value = '';
+        inputForFocus.focus();
       });
     } else {
       this.children.messageQuill = new MessageQuill(messageQuillProps);

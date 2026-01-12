@@ -2,7 +2,7 @@
 import TemplateBlock from '../../core/templateBlock/TemplateBlock';
 import type { InfoFieldProps, ProfileInfoModeProps } from '../../types/chat';
 import { validateInput } from '../../utils/validation';
-import CustomButton from '../customButton/CustomButton';
+import CustomButton from '../../shared/customButton/CustomButton';
 import InfoEditField from '../infoEditField/InfoEditField';
 
 class ProfileInfoEdit extends TemplateBlock<ProfileInfoModeProps> {

@@ -1,8 +1,8 @@
 import TemplateBlock from '../../core/templateBlock/TemplateBlock';
 import type { MessageQuillProps } from '../../types/chat';
 import { validateInput } from '../../utils/validation';
-import CustomButton from '../customButton/CustomButton';
-import InputItem from '../inputItem/InputItem';
+import CustomButton from '../../shared/customButton/CustomButton';
+import InputItem from '../../shared/customButton/inputItem/InputItem';
 
 class MessageQuill extends TemplateBlock<MessageQuillProps> {
   private handleAttachmentButtonClick() {
