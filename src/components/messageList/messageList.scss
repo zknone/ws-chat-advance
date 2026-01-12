@@ -3,8 +3,9 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: 10px 0 0;
+  padding: 10px 10px 0;
   flex-direction: column-reverse;
+  scrollbar-gutter: stable;
 }
 
 .message-list::before {

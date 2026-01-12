@@ -12,6 +12,11 @@
     text-decoration: none;
   }
 
+  &--inactive {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
   &--icon {
     display: inline-flex;
     align-items: center;
@@ -38,5 +43,10 @@
 
   &--color-white {
     color: white;
+  }
+
+  &--inactive {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }

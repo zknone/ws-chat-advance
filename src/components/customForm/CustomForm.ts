@@ -1,9 +1,9 @@
 import TemplateBlock from '../../core/templateBlock/TemplateBlock';
 import type { CustomFormProps, InputItemProps } from '../../types/chat';
 
-import CustomButton from '../customButton/CustomButton';
-import CustomLink from '../customLink/CustomLink';
-import InputItem from '../inputItem/InputItem';
+import CustomButton from '../../shared/customButton/CustomButton';
+import CustomLink from '../../shared/customLink/CustomLink';
+import InputItem from '../../shared/customButton/inputItem/InputItem';
 
 class CustomForm extends TemplateBlock<CustomFormProps> {
   constructor(props: CustomFormProps) {

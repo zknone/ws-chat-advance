@@ -1,5 +1,5 @@
-import TemplateBlock from '../../core/templateBlock/TemplateBlock';
-import type { InputItemProps } from '../../types/chat';
+import TemplateBlock from '../../../core/templateBlock/TemplateBlock';
+import type { InputItemProps } from '../../../types/chat';
 
 class InputItem extends TemplateBlock<InputItemProps> {
   constructor(props: InputItemProps) {
@@ -28,14 +28,14 @@ class InputItem extends TemplateBlock<InputItemProps> {
           input: {
             handler: (e: Event) => {
               const target = e.target as HTMLInputElement;
-              this.props.value = target.value;
-
+              const { value } = target;
               if (typeof this.props.onFieldChange === 'function') {
-                this.props.onFieldChange(this.props.value, this.props.name);
+                this.props.onFieldChange(value, this.props.name);
               }
             },
           },
           blur: {
+            selector: 'input',
             handler: () => {
               if (typeof this.props.onFieldBlur === 'function') {
                 this.props.onFieldBlur(this.props.value, this.props.name);

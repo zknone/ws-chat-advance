@@ -14,11 +14,21 @@ import.meta.glob('./components/**/*.scss', {
   eager: true,
 });
 
+import.meta.glob('./shared/**/*.scss', {
+  eager: true,
+});
+
 import.meta.glob('./pages/**/*.scss', {
   eager: true,
 });
 
 const templates = import.meta.glob('./components/**/*.hbs', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const sharedTemplates = import.meta.glob('./shared/**/*.hbs', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -30,7 +40,7 @@ const pages = import.meta.glob('./pages/**/*.hbs', {
   eager: true,
 }) as Record<string, string>;
 
-TemplateEngine.init(templates, pages);
+TemplateEngine.init({ ...templates, ...sharedTemplates }, pages);
 
 (async () => {
   try {

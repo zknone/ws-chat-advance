@@ -1,4 +1,4 @@
-import CustomLink from '../../components/customLink/CustomLink';
+import CustomLink from '../../shared/customLink/CustomLink';
 import TemplatePage from '../../core/templatePage/TemplatePage';
 import type { AdditionalField } from '../../types/core';
 

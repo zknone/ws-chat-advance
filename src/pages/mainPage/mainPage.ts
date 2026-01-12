@@ -1,7 +1,7 @@
 import ChatList from '../../components/chatList/ChatList';
 import ChatMenu from '../../components/chatMenu/ChatMenu';
 import CustomForm from '../../components/customForm/CustomForm';
-import CustomLink from '../../components/customLink/CustomLink';
+import CustomLink from '../../shared/customLink/CustomLink';
 import MessageList from '../../components/messageList/MessageList';
 import MessageQuill from '../../components/messageQuill/MessageQuill';
 import Search from '../../components/search/Search';
@@ -25,6 +25,31 @@ const pageClassName = 'main-page';
 
 class MainPage extends TemplatePage<MainPageProps> {
   unsubscribe: StoreListener;
+
+  private submitHandler = (e: Event) => {
+    e.preventDefault();
+
+    const { message } = getDataFromInputs('message-quill__form');
+
+    const isValidated = validateInput(message, 'message');
+
+    const chatId = this.props.query?.id;
+
+    const input = document.querySelector('.message-quill__form input') as HTMLInputElement | null;
+    if (!input) return;
+    input.value = '';
+    requestAnimationFrame(() => {
+      (input as HTMLInputElement | null)?.focus();
+    });
+
+    if (isValidated && chatId) {
+      socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
+    } else if (this.props.chosenChat) {
+      throw new Error('Ошибка определения чата');
+    } else {
+      throw new Error('Пустое или невалидное поле сообщения');
+    }
+  };
 
   constructor(props: MainPageProps) {
     super({
@@ -133,37 +158,35 @@ class MainPage extends TemplatePage<MainPageProps> {
       });
     }
 
-    this.children.messageQuill = new MessageQuill({
+    const messageQuillProps = {
       ...this.props.messageQuill,
       settings: { withInternalID: true },
       events: {
         submit: {
-          handler: (e: Event) => {
-            e.preventDefault();
-            const { message } = getDataFromInputs('message-quill__form');
-            const isValidated = validateInput(message, 'message');
-
-            const { id: chatId } = this.props.query;
-
-            if (isValidated && chatId) {
-              this.setProps({
-                ...this.props,
-                messageQuill: {
-                  ...this.props.messageQuill,
-                  value: null,
-                },
-              });
-
-              socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
-            } else if (this.props.chosenChat) {
-              throw new Error('Ошибка определения чата');
-            } else {
-              throw new Error('Пустое или невалидное поле сообщения');
-            }
-          },
+          handler: this.submitHandler,
         },
       },
-    });
+      inputItem: {
+        ...this.props.messageQuill.inputItem,
+        value: null,
+      },
+    };
+
+    if (this.children.messageQuill) {
+      (this.children.messageQuill as MessageQuill).setProps({
+        ...messageQuillProps,
+      });
+      requestAnimationFrame(() => {
+        const inputForFocus = document.querySelector(
+          '.message-quill__form input'
+        ) as HTMLInputElement | null;
+        if (!inputForFocus) return;
+        inputForFocus.value = '';
+        inputForFocus.focus();
+      });
+    } else {
+      this.children.messageQuill = new MessageQuill(messageQuillProps);
+    }
 
     const customFormPropsWithHook = {
       ...newChatFormProps,

@@ -1,22 +1,27 @@
 import TemplateBlock from '../../core/templateBlock/TemplateBlock';
 import type { MessageQuillProps } from '../../types/chat';
 import { validateInput } from '../../utils/validation';
-import CustomButton from '../customButton/CustomButton';
-import InputItem from '../inputItem/InputItem';
+import CustomButton from '../../shared/customButton/CustomButton';
+import InputItem from '../../shared/customButton/inputItem/InputItem';
 
 class MessageQuill extends TemplateBlock<MessageQuillProps> {
-  private isValidated = true;
-
-  _state: { message: string | null; fieldName: string | null } = {
-    message: null,
-    fieldName: null,
-  };
-
-  private handleAttachmentButtonClick = () => {
+  private handleAttachmentButtonClick() {
     this.setProps({
       ...this.props,
       showAttachmentMenu: !this.props.showAttachmentMenu,
     });
+  }
+
+  private updateSendButtonState = (value: string, name: string) => {
+    const { sendButton } = this.children;
+
+    if (sendButton instanceof CustomButton) {
+      sendButton.setProps({
+        ...this.props.sendButton,
+        type: 'submit',
+        isActive: validateInput(value, name),
+      });
+    }
   };
 
   constructor(props: MessageQuillProps) {
@@ -57,14 +62,19 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     );
   }
 
+  componentDidUpdate(_oldProps: MessageQuillProps, _newProps: MessageQuillProps): boolean {
+    if (_oldProps.inputItem.value !== _newProps.inputItem.value) {
+      return true;
+    }
+    return false;
+  }
+
   render() {
     const { inputItem } = this.props;
     this.children.inputItem = new InputItem({
       ...this.props.inputItem,
       onFieldBlur: (value: string, name: string) => {
-        this.isValidated = validateInput(value, name);
-
-        if (!this.isValidated) {
+        if (!validateInput(value, name)) {
           this.setProps({
             ...this.props,
             inputItem: {
@@ -73,22 +83,18 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
             },
           });
         }
+        this.updateSendButtonState(value, name);
       },
       onFieldChange: (value: string, name: string) => {
-        this._state = {
-          message: value,
-          fieldName: name,
-        };
+        this.updateSendButtonState(value, name);
       },
     });
     this.children.attachButton = new CustomButton({
       ...this.props.attachButton,
       onClick: () => this.handleAttachmentButtonClick(),
     });
-    this.children.sendButton = new CustomButton({
-      ...this.props.sendButton,
-      type: 'submit',
-    });
+
+    this.children.sendButton = new CustomButton(this.props.sendButton);
     return this.compile('messageQuill', this.props);
   }
 }

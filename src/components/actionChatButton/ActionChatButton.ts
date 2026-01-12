@@ -1,4 +1,4 @@
-import CustomButton from '../customButton/CustomButton';
+import CustomButton from '../../shared/customButton/CustomButton';
 import type { CustomButtonProps } from '../../types/chat';
 
 export type ActionType = 'add' | 'delete';

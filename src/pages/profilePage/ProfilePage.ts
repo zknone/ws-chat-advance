@@ -1,4 +1,4 @@
-import CustomButton from '../../components/customButton/CustomButton';
+import CustomButton from '../../shared/customButton/CustomButton';
 import ProfileInfo from '../../components/profileInfo/ProfileInfo';
 import router from '../../core/routerEngine/router';
 import TemplatePage from '../../core/templatePage/TemplatePage';
