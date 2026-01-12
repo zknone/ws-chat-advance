@@ -37,19 +37,20 @@ class MainPage extends TemplatePage<MainPageProps> {
 
     if (isValidated && chatId) {
       socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
-
-      this.setProps({
-        ...this.props,
-        messageQuill: {
-          ...this.props.messageQuill,
-          inputItem: { ...this.props.messageQuill.inputItem, value: null },
-        },
-      });
     } else if (this.props.chosenChat) {
       throw new Error('Ошибка определения чата');
     } else {
       throw new Error('Пустое или невалидное поле сообщения');
     }
+
+    this.setProps({
+      ...this.props,
+      messageQuill: {
+        ...this.props.messageQuill,
+        inputItem: { ...this.props.messageQuill.inputItem, value: null },
+        sendButton: { ...this.props.messageQuill.sendButton, isActive: false },
+      },
+    });
   };
 
   constructor(props: MainPageProps) {

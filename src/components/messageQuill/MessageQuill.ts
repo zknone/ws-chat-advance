@@ -5,8 +5,6 @@ import CustomButton from '../customButton/CustomButton';
 import InputItem from '../inputItem/InputItem';
 
 class MessageQuill extends TemplateBlock<MessageQuillProps> {
-  private isValidated = false;
-
   _state: { message: string | null; fieldName: string | null } = {
     message: null,
     fieldName: null,
@@ -25,7 +23,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
       sendButton.setProps({
         ...this.props.sendButton,
         type: 'submit',
-        isActive: this.isValidated,
+        isActive: validateInput(this._state.message, 'message'),
       });
     }
   };
@@ -73,9 +71,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     this.children.inputItem = new InputItem({
       ...this.props.inputItem,
       onFieldBlur: (value: string, name: string) => {
-        this.isValidated = validateInput(value, name);
-
-        if (!this.isValidated) {
+        if (!validateInput(value, name)) {
           this.setProps({
             ...this.props,
             inputItem: {
@@ -87,7 +83,6 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
         this.updateSendButtonState();
       },
       onFieldChange: (value: string, name: string) => {
-        this.isValidated = validateInput(value, name);
         this._state = {
           message: value,
           fieldName: name,
@@ -100,14 +95,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
       onClick: () => this.handleAttachmentButtonClick(),
     });
 
-    if (!this.children.sendButton) {
-      this.children.sendButton = new CustomButton({
-        ...this.props.sendButton,
-        type: 'submit',
-        isActive: this.isValidated,
-      });
-    }
-
+    this.children.sendButton = new CustomButton(this.props.sendButton);
     return this.compile('messageQuill', this.props);
   }
 }
