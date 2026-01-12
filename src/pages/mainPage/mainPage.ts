@@ -35,6 +35,13 @@ class MainPage extends TemplatePage<MainPageProps> {
 
     const chatId = this.props.query?.id;
 
+    const input = document.querySelector('.message-quill__form input') as HTMLInputElement | null;
+    if (!input) return;
+    input.value = '';
+    requestAnimationFrame(() => {
+      (input as HTMLInputElement | null)?.focus();
+    });
+
     if (isValidated && chatId) {
       socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
     } else if (this.props.chosenChat) {
@@ -159,15 +166,15 @@ class MainPage extends TemplatePage<MainPageProps> {
           handler: this.submitHandler,
         },
       },
+      inputItem: {
+        ...this.props.messageQuill.inputItem,
+        value: null,
+      },
     };
 
     if (this.children.messageQuill) {
       (this.children.messageQuill as MessageQuill).setProps({
         ...messageQuillProps,
-        inputItem: {
-          ...messageQuillProps.inputItem,
-          value: null,
-        },
       });
       const input = document.querySelector('.message-quill__form input') as HTMLInputElement | null;
       if (!input) return;
