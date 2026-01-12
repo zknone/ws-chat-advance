@@ -5,11 +5,6 @@ import CustomButton from '../customButton/CustomButton';
 import InputItem from '../inputItem/InputItem';
 
 class MessageQuill extends TemplateBlock<MessageQuillProps> {
-  _state: { message: string | null; fieldName: string | null } = {
-    message: null,
-    fieldName: null,
-  };
-
   private handleAttachmentButtonClick() {
     this.setProps({
       ...this.props,
@@ -17,13 +12,14 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     });
   }
 
-  private updateSendButtonState = () => {
+  private updateSendButtonState = (value: string, name: string) => {
     const { sendButton } = this.children;
+
     if (sendButton instanceof CustomButton) {
       sendButton.setProps({
         ...this.props.sendButton,
         type: 'submit',
-        isActive: validateInput(this._state.message, 'message'),
+        isActive: validateInput(value, name),
       });
     }
   };
@@ -80,14 +76,10 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
             },
           });
         }
-        this.updateSendButtonState();
+        this.updateSendButtonState(value, name);
       },
       onFieldChange: (value: string, name: string) => {
-        this._state = {
-          message: value,
-          fieldName: name,
-        };
-        this.updateSendButtonState();
+        this.updateSendButtonState(value, name);
       },
     });
     this.children.attachButton = new CustomButton({
