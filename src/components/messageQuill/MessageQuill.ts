@@ -5,7 +5,7 @@ import CustomButton from '../customButton/CustomButton';
 import InputItem from '../inputItem/InputItem';
 
 class MessageQuill extends TemplateBlock<MessageQuillProps> {
-  private isValidated = true;
+  private isValidated = false;
 
   _state: { message: string | null; fieldName: string | null } = {
     message: null,
@@ -19,7 +19,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     });
   }
 
-  private updateSendButtonState() {
+  private updateSendButtonState = () => {
     const { sendButton } = this.children;
     if (sendButton instanceof CustomButton) {
       sendButton.setProps({
@@ -28,7 +28,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
         isActive: this.isValidated,
       });
     }
-  }
+  };
 
   constructor(props: MessageQuillProps) {
     const defaultProps: Partial<MessageQuillProps> = {
@@ -104,11 +104,6 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
       this.children.sendButton = new CustomButton({
         ...this.props.sendButton,
         type: 'submit',
-        isActive: this.isValidated,
-      });
-    } else {
-      (this.children.sendButton as CustomButton).setProps({
-        ...this.props.sendButton,
         isActive: this.isValidated,
       });
     }

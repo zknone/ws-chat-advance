@@ -36,15 +36,15 @@ class MainPage extends TemplatePage<MainPageProps> {
     const chatId = this.props.query?.id;
 
     if (isValidated && chatId) {
+      socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
+
       this.setProps({
         ...this.props,
         messageQuill: {
           ...this.props.messageQuill,
-          value: null,
+          inputItem: { ...this.props.messageQuill.inputItem, value: null },
         },
       });
-
-      socketOrchestration.sendMessage(Number.parseInt(chatId, 10), message);
     } else if (this.props.chosenChat) {
       throw new Error('Ошибка определения чата');
     } else {
