@@ -18,7 +18,7 @@ class CustomButton extends TemplateBlock<CustomButtonProps> {
       },
     };
 
-    const { color, variant } = resultedProps;
+    const { color, variant, isActive } = resultedProps;
 
     const additionalColorClasses: Record<Colors, string> = {
       blue: 'custom-button--color-blue',
@@ -33,7 +33,7 @@ class CustomButton extends TemplateBlock<CustomButtonProps> {
     };
 
     const tagName = variant === 'link' ? 'a' : 'button';
-    const tagClassName = `custom-button ${color ? additionalColorClasses[color] : ''}  ${variant ? additionalVariantClasses[variant] : ''}`;
+    const tagClassName = `custom-button ${color ? additionalColorClasses[color] : ''} ${variant ? additionalVariantClasses[variant] : ''} ${!isActive ? 'custom-button--inactive' : ''}`;
 
     const clickHandler = (e: Event) => {
       const { path, onClick } = resultedProps;

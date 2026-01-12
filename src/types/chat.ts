@@ -89,6 +89,7 @@ export interface CustomButtonProps extends BlockBasics<AdditionalField> {
   type?: ButtonTypes;
   icon?: IconSpec;
   path?: Path;
+  isActive?: boolean;
 }
 
 export interface CustomFormProps extends BlockBasics<AdditionalField> {
