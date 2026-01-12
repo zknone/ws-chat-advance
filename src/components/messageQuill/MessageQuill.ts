@@ -12,12 +12,12 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     fieldName: null,
   };
 
-  private handleAttachmentButtonClick = () => {
+  private handleAttachmentButtonClick() {
     this.setProps({
       ...this.props,
       showAttachmentMenu: !this.props.showAttachmentMenu,
     });
-  };
+  }
 
   constructor(props: MessageQuillProps) {
     const defaultProps: Partial<MessageQuillProps> = {
@@ -75,6 +75,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
         }
       },
       onFieldChange: (value: string, name: string) => {
+        this.isValidated = validateInput(value, name);
         this._state = {
           message: value,
           fieldName: name,
@@ -88,6 +89,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     this.children.sendButton = new CustomButton({
       ...this.props.sendButton,
       type: 'submit',
+      isActive: this.isValidated,
     });
     return this.compile('messageQuill', this.props);
   }
