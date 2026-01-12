@@ -52,24 +52,27 @@ class ChatMenu extends TemplateBlock<ChatMenuProps> {
       'div',
       'chat-menu'
     );
+
+    this.handleOutsideModalClick = this.handleOutsideModalClick.bind(this);
+    this.handleOutsideMenuClick = this.handleOutsideMenuClick.bind(this);
   }
 
-  private handleOutsideModalClick = (e: MouseEvent) => {
+  private handleOutsideModalClick(e: MouseEvent) {
     const target = e.target as HTMLElement;
 
     if (!target.closest('.modal')) {
       this.closeModal();
     }
-  };
+  }
 
-  private handleOutsideMenuClick = (e: MouseEvent) => {
+  private handleOutsideMenuClick(e: MouseEvent) {
     const target = e.target as HTMLElement;
     const root = this.getContent();
 
     if (root && !root.contains(target) && this.props.menuOpened) {
       this.toggleMenu();
     }
-  };
+  }
 
   toggleMenu() {
     const menuOpened = !this.props.menuOpened;
