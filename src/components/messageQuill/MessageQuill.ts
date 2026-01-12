@@ -19,6 +19,17 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     });
   }
 
+  private updateSendButtonState() {
+    const { sendButton } = this.children;
+    if (sendButton instanceof CustomButton) {
+      sendButton.setProps({
+        ...this.props.sendButton,
+        type: 'submit',
+        isActive: this.isValidated,
+      });
+    }
+  }
+
   constructor(props: MessageQuillProps) {
     const defaultProps: Partial<MessageQuillProps> = {
       imgIcon: {
@@ -73,6 +84,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
             },
           });
         }
+        this.updateSendButtonState();
       },
       onFieldChange: (value: string, name: string) => {
         this.isValidated = validateInput(value, name);
@@ -80,6 +92,7 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
           message: value,
           fieldName: name,
         };
+        this.updateSendButtonState();
       },
     });
     this.children.attachButton = new CustomButton({

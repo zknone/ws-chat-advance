@@ -44,4 +44,9 @@
   &--color-white {
     color: white;
   }
+
+  &--inactive {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
