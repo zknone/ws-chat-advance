@@ -36,6 +36,7 @@ class InputItem extends TemplateBlock<InputItemProps> {
             },
           },
           blur: {
+            selector: 'input',
             handler: () => {
               if (typeof this.props.onFieldBlur === 'function') {
                 this.props.onFieldBlur(this.props.value, this.props.name);
