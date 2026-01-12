@@ -33,7 +33,7 @@ class MainPage extends TemplatePage<MainPageProps> {
 
     const isValidated = validateInput(message, 'message');
 
-    const { id: chatId } = this.props.query;
+    const chatId = this.props.query?.id;
 
     if (isValidated && chatId) {
       this.setProps({
@@ -67,6 +67,8 @@ class MainPage extends TemplatePage<MainPageProps> {
       messageQuill: mainPageDefaultProps.messageQuill,
       query: props.query,
     });
+
+    this.submitHandler = this.submitHandler.bind(this);
 
     this.unsubscribe = store.subscribe((state: IStore) => {
       const { user } = state;
