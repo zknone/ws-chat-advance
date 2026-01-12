@@ -133,14 +133,16 @@ class MainPage extends TemplatePage<MainPageProps> {
       });
     }
 
-    this.children.messageQuill = new MessageQuill({
+    const messageQuillProps = {
       ...this.props.messageQuill,
       settings: { withInternalID: true },
       events: {
         submit: {
           handler: (e: Event) => {
             e.preventDefault();
+
             const { message } = getDataFromInputs('message-quill__form');
+
             const isValidated = validateInput(message, 'message');
 
             const { id: chatId } = this.props.query;
@@ -163,7 +165,25 @@ class MainPage extends TemplatePage<MainPageProps> {
           },
         },
       },
-    });
+    };
+
+    if (this.children.messageQuill) {
+      (this.children.messageQuill as MessageQuill).setProps({
+        ...messageQuillProps,
+        inputItem: {
+          ...messageQuillProps.inputItem,
+          value: null,
+        },
+      });
+      const input = document.querySelector('.message-quill__form input') as HTMLInputElement | null;
+      if (!input) return;
+      input.value = '';
+      requestAnimationFrame(() => {
+        (input as HTMLInputElement | null)?.focus();
+      });
+    } else {
+      this.children.messageQuill = new MessageQuill(messageQuillProps);
+    }
 
     const customFormPropsWithHook = {
       ...newChatFormProps,
