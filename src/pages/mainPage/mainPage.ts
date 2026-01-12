@@ -180,7 +180,10 @@ class MainPage extends TemplatePage<MainPageProps> {
       if (!input) return;
       input.value = '';
       requestAnimationFrame(() => {
-        (input as HTMLInputElement | null)?.focus();
+        const inputForFocus = document.querySelector(
+          '.message-quill__form input'
+        ) as HTMLInputElement | null;
+        inputForFocus?.focus();
       });
     } else {
       this.children.messageQuill = new MessageQuill(messageQuillProps);

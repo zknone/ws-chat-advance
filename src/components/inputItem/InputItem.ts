@@ -28,10 +28,9 @@ class InputItem extends TemplateBlock<InputItemProps> {
           input: {
             handler: (e: Event) => {
               const target = e.target as HTMLInputElement;
-              this.props.value = target.value;
-
+              const { value } = target;
               if (typeof this.props.onFieldChange === 'function') {
-                this.props.onFieldChange(this.props.value, this.props.name);
+                this.props.onFieldChange(value, this.props.name);
               }
             },
           },

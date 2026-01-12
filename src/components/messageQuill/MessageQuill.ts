@@ -62,6 +62,13 @@ class MessageQuill extends TemplateBlock<MessageQuillProps> {
     );
   }
 
+  componentDidUpdate(_oldProps: MessageQuillProps, _newProps: MessageQuillProps): boolean {
+    if (_oldProps.inputItem.value !== _newProps.inputItem.value) {
+      return true;
+    }
+    return false;
+  }
+
   render() {
     const { inputItem } = this.props;
     this.children.inputItem = new InputItem({
